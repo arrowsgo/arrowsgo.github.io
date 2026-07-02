@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arrows Go — Play Arrows Go Game Online Free</title>
+  <meta name="description" content="Play Arrows Go free online — navigate an arrow-filled maze puzzle where every tile tells you which way to go. No download, play instantly in your browser." />
+  <meta name="keywords" content="Arrows Go, arrows go, arrow go game online, free arrows game, arrows go puzzle game, free arrows go, play arrows go online, arrow maze puzzle" />
+  <link rel="canonical" href="https://arrowsgo.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arrows Go — Play Arrows Go Game Online Free" />
+  <meta property="og:description" content="Trace a route through a wall of arrows and escape the maze. A free, addictive arrow puzzle you can play instantly in your browser." />
+  <meta property="og:url" content="https://arrowsgo.github.io/" />
+  <meta property="og:image" content="https://arrowsgo.github.io/icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://arrowsgo.github.io/icon.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0QZF91PZ73"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0QZF91PZ73');
+</script>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #f6f0e8;
+      color: #29241e;
+      line-height: 1.55;
+    }
+
+    /* ===== bento grid ===== */
+    .bento {
+      max-width: 960px; margin: 0 auto; padding: 16px 14px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 14px;
+      grid-template-areas:
+        "hdr  hdr  hdr  hdr"
+        "game game game game"
+        "intro intro chips chips"
+        "what  what  steps steps"
+        "what  what  why   why"
+        "shots shots shots shots"
+        "quote quote faq   faq"
+        "cta   cta   cta   cta"
+      ;
+    }
+
+    .card {
+      background: #fff; border-radius: 14px;
+      border: 1px solid #e2d7cb;
+      box-shadow: 0 2px 8px rgba(41,36,30,.06);
+    }
+
+    /* ——— header ——— */
+    .ch{grid-area:hdr;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+    .ch a{text-decoration:none}
+    .ch .logo{display:flex;align-items:center;gap:9px;color:#29241e;font-weight:700;font-size:1.05rem}
+    .ch .logo img{display:block;width:28px;height:28px;border-radius:6px}
+    .ch .logo em{font-style:normal;color:#bf6248}
+    .ch .nav{font-size:.82rem;font-weight:600;color:#bf6248;padding:7px 15px;border:2px solid #e2d7cb;border-radius:8px;transition:background .12s}
+    .ch .nav:hover{background:#f1ebe3}
+
+    /* ——— game ——— */
+    .cg {
+      grid-area: game;
+      padding: 0; overflow: hidden;
+      background: #1e1b16; border-color: #ddd2c6;
+    }
+    .cg .hold {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: min(calc(100vw - 32px), 932px, calc((100svh - 130px) * 16 / 9));
+      background: #000; margin: 0 auto;
+    }
+    .cg .hold iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+    .cg .ldr {
+      position:absolute;inset:0;z-index:5;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+      background:#f1ebe3;transition:opacity .35s;
+    }
+    .cg .ldr .ring{width:36px;height:36px;border-radius:50%;border:4px solid #ddd2c6;border-top-color:#bf6248;animation:spin .8s linear infinite}
+    .cg .ldr p{color:#7a6e5e;font-size:.82rem;font-weight:500}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .cg .bar {
+      display:flex;align-items:center;justify-content:space-between;
+      padding:8px 14px;background:#29241e;color:#d9cfc2;
+    }
+    .cg .bar .gn{font-weight:600;font-size:.85rem}
+    .cg .fs{
+      display:inline-flex;align-items:center;gap:4px;
+      background:rgba(255,255,255,.08);border:0;cursor:pointer;
+      font:inherit;font-weight:600;font-size:.76rem;color:#d9cfc2;
+      padding:5px 11px;border-radius:6px;transition:background .12s;
+    }
+    .cg .fs:hover{background:rgba(255,255,255,.16)}
+    .cg .fs svg{width:14px;height:14px}
+
+    #gameBox:fullscreen{width:100vw;height:100vh;border:0;border-radius:0;background:#000}
+    #gameBox:fullscreen .hold{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}
+    #gameBox:fullscreen .bar{display:none}
+    #gameBox:-webkit-full-screen{width:100vw;height:100vh;border:0;border-radius:0;background:#000}
+    #gameBox:-webkit-full-screen .hold{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}
+    #gameBox:-webkit-full-screen .bar{display:none}
+    #gameBox:-moz-full-screen{width:100vw;height:100vh;border:0;border-radius:0;background:#000}
+    #gameBox:-moz-full-screen .hold{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}
+    #gameBox:-moz-full-screen .bar{display:none}
+
+    @media (max-aspect-ratio: 1 / 1) {
+      .cg .hold {
+        aspect-ratio: 9 / 16;
+        width: min(calc(100vw - 32px), calc((100svh - 126px) * 9 / 16));
+      }
+    }
+
+    /* ——— intro ——— */
+    .ci{grid-area:intro;padding:24px 26px}
+    .ci h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em}
+    .ci h1 .t1{color:#bf6248}
+    .ci h1 .t2{color:#2a6f82}
+    .ci p{color:#6a5f50;font-size:.9rem;margin-top:3px}
+
+    /* ——— chips ——— */
+    .cc{grid-area:chips;padding:18px 20px;display:flex;flex-wrap:wrap;align-content:start;gap:8px}
+    .cc span{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:600;padding:4px 11px 4px 9px;border-radius:99px;background:#f1ebe3;color:#5f5344}
+    .cc span svg{width:13px;height:13px;flex-shrink:0}
+
+    /* ——— what is ——— */
+    .cw{grid-area:what;padding:22px 24px}
+    .cw h2{font-size:1rem;font-weight:700;margin-bottom:8px}
+    .cw p{font-size:.88rem;color:#3a342c;margin-bottom:8px}
+    .cw p:last-child{margin-bottom:0}
+
+    /* ——— how to play ——— */
+    .csteps{grid-area:steps;padding:22px 24px}
+    .csteps h2{font-size:1rem;font-weight:700;margin-bottom:8px}
+    .csteps ol{list-style:none;margin:0;counter-reset:s}
+    .csteps li{counter-increment:s;margin-bottom:9px;padding-left:30px;position:relative;font-size:.87rem;color:#3a342c}
+    .csteps li:last-child{margin-bottom:0}
+    .csteps li::before{content:counter(s);position:absolute;left:0;top:0;width:20px;height:20px;line-height:20px;text-align:center;border-radius:99px;background:#bf6248;color:#fff;font-weight:700;font-size:.7rem}
+
+    /* ——— why ——— */
+    .cwhy{grid-area:why;padding:22px 24px}
+    .cwhy h2{font-size:1rem;font-weight:700;margin-bottom:8px}
+    .cwhy ul{list-style:none;margin:0}
+    .cwhy li{font-size:.87rem;color:#3a342c;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+    .cwhy li:last-child{margin-bottom:0}
+
+    /* ——— screenshots ——— */
+    .cs{grid-area:shots;padding:22px 24px}
+    .cs h2{font-size:1rem;font-weight:700;margin-bottom:8px}
+    .cs .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .cs .g img{width:100%;height:auto;display:block;border-radius:8px;background:#1b1830;border:1px solid #e2d7cb}
+
+    /* ——— quote ——— */
+    .cq{grid-area:quote;padding:24px 26px;background:#bf6248;color:#fff;display:flex;flex-direction:column;justify-content:center}
+    .cq blockquote{font-size:.88rem;line-height:1.5;font-style:italic;font-weight:400}
+    .cq cite{display:block;margin-top:6px;font-size:.76rem;font-style:normal;opacity:.8}
+
+    /* ——— faq ——— */
+    .cfaq{grid-area:faq;padding:22px 24px}
+    .cfaq h2{font-size:1rem;font-weight:700;margin-bottom:8px}
+    .cfaq .fi{border-bottom:1px solid #e2d7cb;padding:10px 0}
+    .cfaq .fi:first-child{padding-top:0}
+    .cfaq .fi:last-child{border:0;padding-bottom:0}
+    .cfaq .fi q{display:block;font-weight:700;font-size:.86rem;margin-bottom:1px;color:#29241e}
+    .cfaq .fi span{font-size:.82rem;color:#6a5f50;display:block}
+
+    /* ——— cta ——— */
+    .ccta{grid-area:cta;padding:26px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+    .ccta p{font-size:.88rem;color:#6a5f50}
+    .btn{display:inline-block;padding:11px 32px;background:#bf6248;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;border-radius:10px;border:0;cursor:pointer;box-shadow:0 4px 0 #944c36;transition:transform .1s,box-shadow .1s}
+    .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #944c36}
+
+    /* ——— footer ——— */
+    .ftr{max-width:960px;margin:0 auto;padding:24px 18px 40px;text-align:center;font-size:.8rem;color:#7a6e5e;border-top:2px solid #ddd2c6}
+    .ftr a{color:#bf6248;font-weight:600;text-decoration:none}
+
+    /* ——— mobile ——— */
+    @media (max-width: 640px) {
+      .bento {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "hdr"
+          "game"
+          "intro"
+          "chips"
+          "what"
+          "steps"
+          "why"
+          "shots"
+          "quote"
+          "faq"
+          "cta"
+        ;
+      }
+      .cs .g{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="bento">
+
+    <div class="card ch">
+      <a class="logo" href="https://arrowsgo.github.io/">
+        <img src="icon.png" alt="" width="28" height="28" />
+        <span>Arrows <em>Go</em></span>
+      </a>
+      <a class="nav" href="https://arrow-escape.com/category/escapegames" rel="noopener">More games →</a>
+    </div>
+
+    <div class="card cg" id="gameBox">
+      <div class="hold">
+        <div class="ldr" id="loader">
+          <div class="ring"></div>
+          <p>Loading Arrows Go …</p>
+        </div>
+        <iframe
+          id="gameFrame"
+          src="https://arrow-escape.com/free/arrows-go"
+          title="Arrows Go game"
+          allow="fullscreen; autoplay"
+          referrerpolicy="no-referrer"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups"
+        ></iframe>
+      </div>
+      <div class="bar">
+        <span class="gn">⤷ Arrows Go</span>
+        <button class="fs" id="fsBtn" type="button" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          Fullscreen
+        </button>
+      </div>
+    </div>
+
+    <div class="card ci">
+      <h1><span class="t1">Arrows</span> <span class="t2">Go</span></h1>
+      <p>Trace a route through a wall of arrows and escape the maze — instant play, no download needed.</p>
+    </div>
+
+    <div class="card cc">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 01-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 10-3.214 3.214c.446.166.855.497.925.968a.979.979 0 01-.276.837l-1.61 1.61a2.404 2.404 0 01-1.705.707 2.402 2.402 0 01-1.704-.706l-1.568-1.568a1.026 1.026 0 00-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 11-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 00-.289-.877l-1.568-1.568A2.402 2.402 0 012 12c0-.617.236-1.234.706-1.704L4.317 8.685c.23-.23.556-.338.877-.29.493.074.84.504 1.02.968a2.5 2.5 0 103.237-3.237c-.464-.18-.894-.527-.967-1.02a1.026 1.026 0 01.289-.877l1.568-1.568A2.402 2.402 0 0112 2c.617 0 1.234.236 1.704.706l1.611 1.611c.23.23.556.338.878.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 113.237 3.237c-.464.18-.894.527-.967 1.02z"/></svg>Puzzle / Maze</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 00-2.5-1.5c-1.5 0-2.5 1-2.5 2s1 2 2.5 2 2.5 1 2.5 2-1 2-2.5 2a2.5 2.5 0 01-2.5-1.5"/><path d="M12 6.5v1M12 16.5v1"/></svg>Free</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 010 18M12 3a13.5 13.5 0 000 18"/></svg>Browser</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Desktop &amp; Mobile</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>No Download</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V6a3 3 0 016 0v5.5M7 11.5h10l-1 9H8z"/></svg>Click / Tap</span>
+    </div>
+
+    <div class="card cw">
+      <h2>What is Arrows Go?</h2>
+      <p><strong>Arrows Go</strong> is a maze puzzle built from arrows. Every tile points a direction — up, down, left, or right — and your job is to follow those directions to trace a continuous route from one side of the board to the escape point. The arrows tell you where you're allowed to go, but finding the one path that actually connects through is where the puzzle lives.</p>
+      <p>The game gives you a handful of hearts as a safety net, a zoom slider to read crowded boards, and a hint button when you're properly stuck. Open it for five minutes and suddenly you're fifteen levels in.</p>
+    </div>
+
+    <div class="card csteps">
+      <h2>How to Play</h2>
+      <ol>
+        <li>Look at the board — every tile is an arrow pointing a direction.</li>
+        <li>Trace the arrows in your head — follow where each one leads.</li>
+        <li>Tap to move along the path. Find a continuous route to the escape.</li>
+        <li>Watch your hearts. Wrong turns cost one. Use zoom or hints if stuck.</li>
+        <li>Find the thread through and escape. Each cleared board unlocks a tougher maze.</li>
+      </ol>
+    </div>
+
+    <div class="card cwhy">
+      <h2>Why People Keep Playing</h2>
+      <ul>
+        <li>🧠 Genuine spatial reasoning — not a reflex test</li>
+        <li>📈 Steady difficulty that respects your time</li>
+        <li>📱 Same great experience on phone and desktop</li>
+        <li>⏱️ One maze or ten — fits whatever window you have</li>
+        <li>🙌 Free, no account, no catch</li>
+      </ul>
+    </div>
+
+    <div class="card cs">
+      <h2>Screenshots</h2>
+      <div class="g">
+        <img src="screenshot1.png" alt="Arrows Go — arrow maze puzzle board" loading="lazy" />
+        <img src="screenshot2.png" alt="Arrows Go — tracing the route" loading="lazy" />
+        <img src="screenshot3.png" alt="Arrows Go — busy maze with many arrows" loading="lazy" />
+        <img src="screenshot4.png" alt="Arrows Go — level cleared" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="card cq">
+      <blockquote>&ldquo;Opened it for a quick look, cleared six mazes before I looked up. The arrow-maze idea is simple but the puzzles keep finding new ways to trick you.&rdquo;</blockquote>
+      <cite>— regular player</cite>
+    </div>
+
+    <div class="card cfaq">
+      <h2>FAQ</h2>
+      <div class="fi">
+        <q>What kind of game is Arrows Go?</q>
+        <span>A free online maze where each tile tells you which way to go.</span>
+      </div>
+      <div class="fi">
+        <q>Is Arrows Go free?</q>
+        <span>Yes — no payment, no account, no subscription.</span>
+      </div>
+      <div class="fi">
+        <q>Do I need to download anything?</q>
+        <span>No. The game loads instantly at the top of this page.</span>
+      </div>
+      <div class="fi">
+        <q>Does it work on mobile?</q>
+        <span>Yes — tap controls, board scales to fit any screen.</span>
+      </div>
+      <div class="fi">
+        <q>Is this the same as Arrow Out?</q>
+        <span>No. Arrows Go is a maze; Arrow Out is an unblock puzzle.</span>
+      </div>
+    </div>
+
+    <div class="card ccta">
+      <p>Ready for more arrow-puzzle challenges?</p>
+      <a class="btn" href="https://arrow-escape.com/game/arrows-go/play" rel="noopener">Explore all arrow go games →</a>
+    </div>
+
+  </div>
+
+  <footer class="ftr">
+    <p>Arrows Go — a free online maze puzzle. Play on any device, no download required.</p>
+    <p style="margin-top:4px;">More puzzles at <a href="https://arrow-escape.com/" rel="noopener">Arrow Escape</a></p>
+  </footer>
+
+  <script>
+    !function(){var e=document.getElementById("gameFrame"),t=document.getElementById("loader");if(e&&t){var n=false;function o(){if(!n){n=true;t.style.opacity="0";setTimeout(function(){t.style.display="none"},350)}}e.addEventListener("load",o);setTimeout(o,5e3)}var r=document.getElementById("fsBtn"),i=document.getElementById("gameBox");if(r&&i){r.addEventListener("click",function(){var e=i;document.fullscreenElement?document.exitFullscreen.call(document):e.requestFullscreen.call(e)})}}();
+  </script>
+</body>
+</html>
